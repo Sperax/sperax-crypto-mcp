@@ -475,6 +475,7 @@ When yield is distributed:
 | `ARBITRUM_RPC_URL` | Arbitrum One RPC endpoint | `https://arb1.arbitrum.io/rpc` |
 | `LOG_LEVEL` | Logging level (`debug`, `info`, `warn`, `error`) | `info` |
 | `PORT` | HTTP server port (for HTTP mode) | `3000` |
+| `CRYPTO_NEWS_API_URL` | Base URL of the crypto news API (https only, http allowed for localhost) | `https://cryptocurrency.cv` |
 
 ---
 

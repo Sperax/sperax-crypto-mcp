@@ -5,17 +5,17 @@
  * Aggregates real-time news from 7 major crypto news sources:
  * CoinDesk, The Block, Decrypt, CoinTelegraph, Bitcoin Magazine, Blockworks, The Defiant
  *
- * API: https://free-crypto-news.vercel.app
+ * API: https://cryptocurrency.cv (override with CRYPTO_NEWS_API_URL)
  * Repository: https://github.com/speraxos/crypto-news
  */
 
 import { z } from 'zod';
 
+import { fetchNewsJson, resolveNewsApiBase } from '../../utils/newsApi.js';
+
 // ============================================================================
 // Constants
 // ============================================================================
-
-const NEWS_API_BASE = 'https://free-crypto-news.vercel.app';
 
 const NEWS_SOURCES = [
   'coindesk',
@@ -71,19 +71,8 @@ interface SourceInfo {
 // Helper Functions
 // ============================================================================
 
-async function fetchNews(endpoint: string): Promise<NewsResponse> {
-  const response = await fetch(`${NEWS_API_BASE}${endpoint}`, {
-    headers: {
-      'Accept': 'application/json',
-      'User-Agent': 'SperaxOS-MCP/1.0',
-    },
-  });
-
-  if (!response.ok) {
-    throw new Error(`News API error: ${response.status} ${response.statusText}`);
-  }
-
-  return response.json();
+function fetchNews(endpoint: string): Promise<NewsResponse> {
+  return fetchNewsJson<NewsResponse>(endpoint);
 }
 
 function formatArticleForDisplay(article: NewsArticle): string {
@@ -168,7 +157,7 @@ export const newsTools = [
         const { limit, source } = params;
         let endpoint = `/api/news?limit=${limit}`;
         if (source) {
-          endpoint += `&source=${source}`;
+          endpoint += `&source=${encodeURIComponent(source)}`;
         }
 
         const data = await fetchNews(endpoint);
@@ -192,7 +181,6 @@ export const newsTools = [
       } catch (error) {
         return {
           error: error instanceof Error ? error.message : 'Failed to fetch news',
-          articles: [],
         };
       }
     },
@@ -229,7 +217,6 @@ export const newsTools = [
         return {
           error: error instanceof Error ? error.message : 'Failed to search news',
           query: params.keywords,
-          articles: [],
         };
       }
     },
@@ -262,7 +249,6 @@ export const newsTools = [
       } catch (error) {
         return {
           error: error instanceof Error ? error.message : 'Failed to fetch DeFi news',
-          articles: [],
         };
       }
     },
@@ -295,7 +281,6 @@ export const newsTools = [
       } catch (error) {
         return {
           error: error instanceof Error ? error.message : 'Failed to fetch Bitcoin news',
-          articles: [],
         };
       }
     },
@@ -330,7 +315,6 @@ export const newsTools = [
       } catch (error) {
         return {
           error: error instanceof Error ? error.message : 'Failed to fetch breaking news',
-          articles: [],
         };
       }
     },
@@ -343,46 +327,15 @@ export const newsTools = [
     inputSchema: z.object({}),
     handler: async () => {
       try {
-        const response = await fetch(`${NEWS_API_BASE}/api/sources`, {
-          headers: {
-            'Accept': 'application/json',
-            'User-Agent': 'SperaxOS-MCP/1.0',
-          },
-        });
-
-        if (!response.ok) {
-          // Fallback to static data if API fails
-          return {
-            sources: Object.entries(SOURCE_INFO).map(([key, info]) => ({
-              key,
-              name: info.name,
-              category: info.category,
-              emoji: info.emoji,
-              status: 'active',
-            })),
-            totalSources: Object.keys(SOURCE_INFO).length,
-            apiBase: NEWS_API_BASE,
-          };
-        }
-
-        const data = await response.json();
+        const data = await fetchNewsJson<{ sources: unknown[] }>('/api/sources');
         return {
           sources: data.sources,
           totalSources: data.sources.length,
-          apiBase: NEWS_API_BASE,
+          apiBase: resolveNewsApiBase(),
         };
       } catch (error) {
-        // Fallback to static data
         return {
-          sources: Object.entries(SOURCE_INFO).map(([key, info]) => ({
-            key,
-            name: info.name,
-            category: info.category,
-            emoji: info.emoji,
-            status: 'active',
-          })),
-          totalSources: Object.keys(SOURCE_INFO).length,
-          apiBase: NEWS_API_BASE,
+          error: error instanceof Error ? error.message : 'Failed to fetch news sources',
         };
       }
     },
@@ -405,7 +358,9 @@ export const newsTools = [
       try {
         const { limit = 10 } = params;
         // Search for Sperax-related news
-        const data = await fetchNews(`/api/search?q=sperax,usds,arbitrum stablecoin&limit=${limit}`);
+        const data = await fetchNews(
+          `/api/search?q=${encodeURIComponent('sperax,usds,arbitrum stablecoin')}&limit=${limit}`
+        );
 
         return {
           query: 'Sperax ecosystem',
@@ -424,7 +379,6 @@ export const newsTools = [
       } catch (error) {
         return {
           error: error instanceof Error ? error.message : 'Failed to fetch Sperax news',
-          articles: [],
         };
       }
     },

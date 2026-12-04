@@ -8,9 +8,7 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js"
 import { z } from "zod"
 
 import { mcpToolRes } from "@/utils/helper.js"
-
-// Free Crypto News API base URL
-const CRYPTO_NEWS_API_BASE = "https://free-crypto-news.vercel.app"
+import { fetchNewsJson } from "@/utils/newsApi.js"
 
 // News article interface
 interface NewsArticle {
@@ -41,13 +39,9 @@ interface SourceInfo {
   status: "active" | "unavailable"
 }
 
-// Fetch helper function
-async function fetchNews(endpoint: string): Promise<any> {
-  const response = await fetch(`${CRYPTO_NEWS_API_BASE}${endpoint}`)
-  if (!response.ok) {
-    throw new Error(`Failed to fetch from ${endpoint}: ${response.statusText}`)
-  }
-  return response.json()
+// Fetch helper: base URL comes from CRYPTO_NEWS_API_URL (default https://cryptocurrency.cv)
+function fetchNews(endpoint: string): Promise<any> {
+  return fetchNewsJson(endpoint)
 }
 
 export function registerNewsTools(server: McpServer) {
@@ -71,7 +65,7 @@ export function registerNewsTools(server: McpServer) {
       try {
         let endpoint = `/api/news?limit=${limit}`
         if (source) {
-          endpoint += `&source=${source}`
+          endpoint += `&source=${encodeURIComponent(source)}`
         }
         const data: NewsResponse = await fetchNews(endpoint)
 

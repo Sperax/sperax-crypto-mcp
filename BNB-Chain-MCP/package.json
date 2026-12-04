@@ -19,6 +19,7 @@
     "build": "tsup",
     "prepublishOnly": "npm run build",
     "test": "npx @modelcontextprotocol/inspector tsx src/index.ts",
+    "test:unit": "node --test test/*.nodetest.ts",
     "format": "prettier --write ."
   },
   "bin": {

@@ -465,6 +465,7 @@ docker run -p 3001:3001 bnb-chain-mcp --http
 | `CRYPTOPANIC_API_KEY` | CryptoPanic news API key | - | No |
 | `CUSTOM_RPC_<CHAIN_ID>` | Custom RPC for specific chain | - | No |
 | `PORT` | HTTP server port | 3001 | No |
+| `CRYPTO_NEWS_API_URL` | Base URL of the crypto news API (https only, http allowed for localhost) | https://cryptocurrency.cv | No |
 | `LOG_LEVEL` | Logging level | info | No |
 
 ### Full Configuration Example

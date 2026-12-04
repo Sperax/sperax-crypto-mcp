@@ -1307,7 +1307,7 @@ export const NEWS_DOCUMENTATION = `# Free Crypto News API
 
 Real-time crypto news aggregation from 7 major sources with no API keys or rate limits required.
 
-**API Base URL:** \`https://free-crypto-news.vercel.app\`
+**API Base URL:** \`https://cryptocurrency.cv\` (override with \`CRYPTO_NEWS_API_URL\`)
 **Repository:** https://github.com/speraxos/crypto-news
 
 ## News Sources

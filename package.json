@@ -10,6 +10,7 @@
     "dev": "bun run --watch src/index.ts",
     "build": "bun build src/*.ts --outdir dist --target node --format cjs",
     "test": "npx @modelcontextprotocol/inspector bun dev",
+    "test:unit": "node --test test/*.nodetest.ts",
     "e2e": "LOGLEVEL=debug bun test e2e --coverage --timeout 50000",
     "prepare": "husky",
     "format": "prettier --write ."

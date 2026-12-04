@@ -204,7 +204,7 @@ List all agent categories with counts.
 
 Real-time crypto news from 7 major sources.
 
-**API:** https://free-crypto-news.vercel.app
+**API:** https://cryptocurrency.cv (override with `CRYPTO_NEWS_API_URL`; https only, http allowed for localhost)
 
 **Sources:**
 | Source | Category | Emoji |
