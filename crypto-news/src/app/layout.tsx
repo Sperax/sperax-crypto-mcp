@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Free Crypto News',
     description: '🆓 100% FREE crypto news API. No API keys. No rate limits.',
-    url: 'https://free-crypto-news.vercel.app',
+    url: 'https://cryptocurrency.cv',
     siteName: 'Free Crypto News',
     type: 'website',
   },

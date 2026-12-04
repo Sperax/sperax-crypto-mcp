@@ -6,11 +6,12 @@ pip install python-telegram-bot
 """
 
 import asyncio
+import os
 import aiohttp
 from telegram import Update
 from telegram.ext import Application, CommandHandler, ContextTypes
 
-API_BASE = "https://free-crypto-news.vercel.app"
+API_BASE = os.environ.get("CRYPTO_NEWS_API_URL", "https://cryptocurrency.cv")
 BOT_TOKEN = "YOUR_BOT_TOKEN"  # Get from @BotFather
 
 async def fetch_news(endpoint="/api/news", limit=5):

@@ -5,7 +5,7 @@
 Get real-time crypto news from 7 major sources with one API call.
 
 ```bash
-curl https://free-crypto-news.vercel.app/api/news
+curl https://cryptocurrency.cv/api/news
 ```
 
 That's it. It just works.
@@ -55,7 +55,7 @@ We aggregate from **7 trusted outlets**:
 | `/api/breaking` | Last 2 hours only |
 | `/api/sources` | List all sources |
 
-**Base URL:** `https://free-crypto-news.vercel.app`
+**Base URL:** `https://cryptocurrency.cv`
 
 ---
 
@@ -121,7 +121,7 @@ breaking = news.get_breaking(5)
 **One-liner:**
 ```python
 import urllib.request, json
-news = json.loads(urllib.request.urlopen("https://free-crypto-news.vercel.app/api/news?limit=5").read())
+news = json.loads(urllib.request.urlopen("https://cryptocurrency.cv/api/news?limit=5").read())
 print(news["articles"][0]["title"])
 ```
 
@@ -155,7 +155,7 @@ const breaking = await news.getBreaking(5);
 
 **One-liner:**
 ```javascript
-const news = await fetch("https://free-crypto-news.vercel.app/api/news?limit=5").then(r => r.json());
+const news = await fetch("https://cryptocurrency.cv/api/news?limit=5").then(r => r.json());
 console.log(news.articles[0].title);
 ```
 
@@ -175,7 +175,7 @@ info:
   title: Free Crypto News
   version: 1.0.0
 servers:
-  - url: https://free-crypto-news.vercel.app
+  - url: https://cryptocurrency.cv
 paths:
   /api/news:
     get:
@@ -263,13 +263,13 @@ import requests
 @tool
 def get_crypto_news(limit: int = 5) -> str:
     """Get latest cryptocurrency news from 7 sources."""
-    r = requests.get(f"https://free-crypto-news.vercel.app/api/news?limit={limit}")
+    r = requests.get(f"https://cryptocurrency.cv/api/news?limit={limit}")
     return "\n".join([f"• {a['title']} ({a['source']})" for a in r.json()["articles"]])
 
 @tool
 def search_crypto_news(query: str) -> str:
     """Search crypto news by keyword."""
-    r = requests.get(f"https://free-crypto-news.vercel.app/api/search?q={query}")
+    r = requests.get(f"https://cryptocurrency.cv/api/search?q={query}")
     return "\n".join([f"• {a['title']}" for a in r.json()["articles"]])
 
 # Use in your agent
@@ -287,7 +287,7 @@ const { Client, EmbedBuilder } = require('discord.js');
 
 client.on('messageCreate', async (msg) => {
   if (msg.content === '!news') {
-    const { articles } = await fetch('https://free-crypto-news.vercel.app/api/breaking?limit=5').then(r => r.json());
+    const { articles } = await fetch('https://cryptocurrency.cv/api/breaking?limit=5').then(r => r.json());
     
     const embed = new EmbedBuilder()
       .setTitle('🚨 Breaking Crypto News')
@@ -316,7 +316,7 @@ import aiohttp
 
 async def news(update: Update, context):
     async with aiohttp.ClientSession() as session:
-        async with session.get('https://free-crypto-news.vercel.app/api/news?limit=5') as r:
+        async with session.get('https://cryptocurrency.cv/api/news?limit=5') as r:
             data = await r.json()
     
     msg = "📰 *Latest Crypto News*\n\n"
@@ -341,7 +341,7 @@ Embed on any website:
 ```html
 <script>
 async function loadNews() {
-  const { articles } = await fetch('https://free-crypto-news.vercel.app/api/news?limit=5').then(r => r.json());
+  const { articles } = await fetch('https://cryptocurrency.cv/api/news?limit=5').then(r => r.json());
   document.getElementById('news').innerHTML = articles.map(a => 
     `<div><a href="${a.link}">${a.title}</a> <small>${a.source}</small></div>`
   ).join('');
@@ -359,16 +359,16 @@ Full styled widget: [`widget/crypto-news-widget.html`](widget/crypto-news-widget
 
 ```bash
 # Latest news
-curl -s https://free-crypto-news.vercel.app/api/news | jq '.articles[:3]'
+curl -s https://cryptocurrency.cv/api/news | jq '.articles[:3]'
 
 # Search
-curl -s "https://free-crypto-news.vercel.app/api/search?q=bitcoin,etf" | jq
+curl -s "https://cryptocurrency.cv/api/search?q=bitcoin,etf" | jq
 
 # DeFi news
-curl -s https://free-crypto-news.vercel.app/api/defi | jq
+curl -s https://cryptocurrency.cv/api/defi | jq
 
 # Pretty print titles
-curl -s https://free-crypto-news.vercel.app/api/news | jq -r '.articles[] | "📰 \(.title) (\(.source))"'
+curl -s https://cryptocurrency.cv/api/news | jq -r '.articles[] | "📰 \(.title) (\(.source))"'
 ```
 
 ---

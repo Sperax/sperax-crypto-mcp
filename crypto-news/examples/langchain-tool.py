@@ -9,9 +9,10 @@ from langchain.tools import tool
 from langchain_openai import ChatOpenAI
 from langchain.agents import AgentExecutor, create_openai_functions_agent
 from langchain.prompts import ChatPromptTemplate, MessagesPlaceholder
+import os
 import requests
 
-API_BASE = "https://free-crypto-news.vercel.app"
+API_BASE = os.environ.get("CRYPTO_NEWS_API_URL", "https://cryptocurrency.cv")
 
 @tool
 def get_crypto_news(limit: int = 5) -> str:

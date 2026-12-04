@@ -55,8 +55,10 @@ results = search_crypto_news("bitcoin etf")
 ## Self-Hosted
 
 ```python
-news = CryptoNews(base_url="https://your-deployment.vercel.app")
+news = CryptoNews(base_url="https://your-deployment.example")
 ```
+
+The base defaults to the `CRYPTO_NEWS_API_URL` environment variable, then `https://cryptocurrency.cv`. It must be https (http is allowed for localhost). Failures raise `RuntimeError` naming the upstream status.
 
 ## No API Key Required!
 

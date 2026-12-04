@@ -4,6 +4,9 @@
  * 
  * Use with Claude Desktop or any MCP-compatible client.
  * 100% FREE - no API keys required!
+ *
+ * The API base defaults to https://cryptocurrency.cv. Set CRYPTO_NEWS_API_URL
+ * to use another deployment (https only, http is allowed for localhost).
  */
 
 import { Server } from '@modelcontextprotocol/sdk/server/index.js';
@@ -13,7 +16,24 @@ import {
   ListToolsRequestSchema,
 } from '@modelcontextprotocol/sdk/types.js';
 
-const API_BASE = 'https://free-crypto-news.vercel.app';
+const DEFAULT_API_BASE = 'https://cryptocurrency.cv';
+
+function resolveApiBase(raw = process.env.CRYPTO_NEWS_API_URL) {
+  if (!raw || !raw.trim()) return DEFAULT_API_BASE;
+  let url;
+  try {
+    url = new URL(raw.trim());
+  } catch {
+    throw new Error(`CRYPTO_NEWS_API_URL is not a valid URL: ${raw}`);
+  }
+  const local = ['localhost', '127.0.0.1', '[::1]'].includes(url.hostname);
+  if (url.protocol !== 'https:' && !(url.protocol === 'http:' && local)) {
+    throw new Error(`CRYPTO_NEWS_API_URL must use https (http is only allowed for localhost): ${raw}`);
+  }
+  return url.origin + url.pathname.replace(/\/+$/, '');
+}
+
+const API_BASE = resolveApiBase();
 
 // Create server
 const server = new Server(
@@ -143,7 +163,19 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
     }
 
     const response = await fetch(url);
-    const data = await response.json();
+    if (!response.ok) {
+      throw new Error(
+        `The news API at ${API_BASE} answered HTTP ${response.status}. Set CRYPTO_NEWS_API_URL to a working deployment.`
+      );
+    }
+    let data;
+    try {
+      data = await response.json();
+    } catch {
+      throw new Error(
+        `The news API at ${API_BASE} returned a body that is not JSON. Set CRYPTO_NEWS_API_URL to a working deployment.`
+      );
+    }
 
     // Format nicely for Claude
     const articles = data.articles || [];

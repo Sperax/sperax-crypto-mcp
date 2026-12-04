@@ -53,4 +53,4 @@ npm install
 
 ## No API Key Required!
 
-This MCP server calls the free API at `free-crypto-news.vercel.app` - no authentication needed.
+This MCP server calls the free API at `cryptocurrency.cv` (override with `CRYPTO_NEWS_API_URL`) - no authentication needed.

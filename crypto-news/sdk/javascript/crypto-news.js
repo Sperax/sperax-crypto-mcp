@@ -10,16 +10,38 @@
  *   const articles = await news.getLatest(10);
  */
 
-const DEFAULT_BASE_URL = 'https://free-crypto-news.vercel.app';
+const DEFAULT_BASE_URL = 'https://cryptocurrency.cv';
+
+function checkBaseUrl(raw) {
+  let url;
+  try {
+    url = new URL(raw);
+  } catch {
+    throw new Error(`Invalid base URL: ${raw}`);
+  }
+  const local = ['localhost', '127.0.0.1', '[::1]'].includes(url.hostname);
+  if (url.protocol !== 'https:' && !(url.protocol === 'http:' && local)) {
+    throw new Error(`Base URL must use https (http is only allowed for localhost): ${raw}`);
+  }
+  return url.origin + url.pathname.replace(/\/+$/, '');
+}
 
 export class CryptoNews {
-  constructor(baseUrl = DEFAULT_BASE_URL) {
-    this.baseUrl = baseUrl;
+  /**
+   * @param {string} [baseUrl] Defaults to CRYPTO_NEWS_API_URL (Node.js) or https://cryptocurrency.cv
+   */
+  constructor(baseUrl) {
+    const fromEnv = typeof process !== 'undefined' ? process.env?.CRYPTO_NEWS_API_URL : undefined;
+    this.baseUrl = checkBaseUrl(baseUrl || fromEnv || DEFAULT_BASE_URL);
   }
 
   async _fetch(endpoint) {
     const response = await fetch(`${this.baseUrl}${endpoint}`);
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    if (!response.ok) {
+      throw new Error(
+        `The news API at ${this.baseUrl} answered HTTP ${response.status} for ${endpoint}. Pass a working base URL or set CRYPTO_NEWS_API_URL.`
+      );
+    }
     return response.json();
   }
 

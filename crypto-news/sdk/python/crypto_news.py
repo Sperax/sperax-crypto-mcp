@@ -13,29 +13,54 @@ Usage:
         print(f"{article['title']} - {article['source']}")
 """
 
-import urllib.request
 import json
+import os
+import urllib.error
+import urllib.parse
+import urllib.request
 from typing import Optional, List, Dict, Any
 
 class CryptoNews:
     """Free Crypto News API client."""
     
-    BASE_URL = "https://free-crypto-news.vercel.app"
+    BASE_URL = "https://cryptocurrency.cv"
     
     def __init__(self, base_url: Optional[str] = None):
         """
         Initialize the client.
         
         Args:
-            base_url: Optional custom API URL (for self-hosted instances)
+            base_url: Optional custom API URL. Defaults to the CRYPTO_NEWS_API_URL
+                environment variable, then https://cryptocurrency.cv. Must be https
+                (http is allowed for localhost).
         """
-        self.base_url = base_url or self.BASE_URL
+        raw = base_url or os.environ.get("CRYPTO_NEWS_API_URL") or self.BASE_URL
+        parsed = urllib.parse.urlparse(raw)
+        local = parsed.hostname in ("localhost", "127.0.0.1", "::1")
+        if not parsed.hostname or not (
+            parsed.scheme == "https" or (parsed.scheme == "http" and local)
+        ):
+            raise ValueError(
+                f"Base URL must be https (http is only allowed for localhost): {raw}"
+            )
+        self.base_url = raw.rstrip("/")
     
     def _request(self, endpoint: str) -> Dict[str, Any]:
         """Make API request."""
         url = f"{self.base_url}{endpoint}"
-        with urllib.request.urlopen(url) as response:
-            return json.loads(response.read().decode())
+        try:
+            with urllib.request.urlopen(url) as response:
+                return json.loads(response.read().decode())
+        except urllib.error.HTTPError as error:
+            raise RuntimeError(
+                f"The news API at {self.base_url} answered HTTP {error.code} for {endpoint}. "
+                "Pass a working base_url or set CRYPTO_NEWS_API_URL."
+            ) from error
+        except json.JSONDecodeError as error:
+            raise RuntimeError(
+                f"The news API at {self.base_url} returned a body that is not JSON for {endpoint}. "
+                "Pass a working base_url or set CRYPTO_NEWS_API_URL."
+            ) from error
     
     def get_latest(self, limit: int = 10, source: Optional[str] = None) -> List[Dict]:
         """
