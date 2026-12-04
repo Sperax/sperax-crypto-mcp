@@ -7,17 +7,17 @@
   "authors": [
     {
       "name": "nich",
-      "url": "https://github.com/nirholas"
+      "url": "https://github.com/Sperax"
     }
   ],
   "repository": {
-    "url": "https://github.com/nirholas/sperax-crypto-mcp",
+    "url": "https://github.com/Sperax/sperax-crypto-mcp",
     "source": "github"
   },
   "version": "0.0.1",
   "links": {
-    "homepage": "https://github.com/nirholas/sperax-crypto-mcp",
-    "bugs": "https://github.com/nirholas/sperax-crypto-mcp/issues",
+    "homepage": "https://github.com/Sperax/sperax-crypto-mcp",
+    "bugs": "https://github.com/Sperax/sperax-crypto-mcp/issues",
     "npm": "https://www.npmjs.com/package/@nirholas/sperax-mcp"
   },
   "icons": [

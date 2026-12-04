@@ -4,13 +4,13 @@ type: software
 title: "sperax-crypto-mcp"
 abstract: "MCP server and plugin for Sperax Protocol – USDs, SPA, veSPA & Demeter on Arbitrum and BNB Chain. Listed on Anthropic's official MCP Registry."
 authors:
-  - alias: nirholas
-    name: nirholas
-repository-code: "https://github.com/nirholas/sperax-crypto-mcp"
-url: "https://github.com/nirholas/sperax-crypto-mcp"
+  - alias: Sperax
+    name: Sperax
+repository-code: "https://github.com/Sperax/sperax-crypto-mcp"
+url: "https://github.com/Sperax/sperax-crypto-mcp"
 license: MIT
 version: "1.0.0"
 date-released: "2026-02-11"
 keywords:
   - open-source
-  - nirholas
+  - sperax

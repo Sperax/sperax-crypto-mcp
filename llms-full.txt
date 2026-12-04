@@ -8,10 +8,10 @@ sperax-crypto-mcp is an open-source project by nirholas. MCP server and plugin f
 
 ## Repository
 
-- URL: https://github.com/nirholas/sperax-crypto-mcp
+- URL: https://github.com/Sperax/sperax-crypto-mcp
 - Language: TypeScript
 - License: MIT
-- Author: nirholas
+- Author: Sperax
 
 ## Contributing
 

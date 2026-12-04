@@ -11,7 +11,7 @@
     "start": "node index.js"
   },
   "keywords": ["mcp", "crypto", "news", "claude", "ai"],
-  "author": "nirholas",
+  "author": "Sperax",
   "license": "MIT",
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.0.0"

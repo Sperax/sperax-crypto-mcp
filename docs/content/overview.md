@@ -187,4 +187,4 @@ Built by **[nich](https://x.com/nichxbt)** ([:material-github: nirholas](https:/
 **Related Projects:**
 
 - [universal-crypto-mcp](https://github.com/nirholas/universal-crypto-mcp) - Universal EVM MCP for all chains
-- [sperax-crypto-mcp](https://github.com/nirholas/sperax-crypto-mcp) - Sperax Protocol MCP
+- [sperax-crypto-mcp](https://github.com/Sperax/sperax-crypto-mcp) - Sperax Protocol MCP

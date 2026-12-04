@@ -17,7 +17,7 @@ This directory contains production-ready code examples and step-by-step tutorial
 
 ```bash
 # Clone the repository
-git clone https://github.com/nirholas/sperax-crypto-mcp.git
+git clone https://github.com/Sperax/sperax-crypto-mcp.git
 cd sperax-crypto-mcp
 
 # Install dependencies

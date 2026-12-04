@@ -47,6 +47,6 @@ Sperax Crypto MCP is a Model Context Protocol server for interacting with the Sp
 
 ## Resources
 
-- [GitHub](https://github.com/nirholas/sperax-crypto-mcp)
+- [GitHub](https://github.com/Sperax/sperax-crypto-mcp)
 - [Sperax](https://sperax.io)
 - [OpenRouter Docs](https://openrouter.ai/docs)

@@ -19,7 +19,7 @@
     "rss",
     "aggregator"
   ],
-  "author": "nirholas",
+  "author": "Sperax",
   "license": "MIT",
   "dependencies": {
     "next": "^14.2.0",
