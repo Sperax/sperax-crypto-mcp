@@ -175,7 +175,7 @@ export function registerMulticallTools(server: McpServer) {
           callData: call.callData as Hex
         }))
 
-        const result = await publicClient.readContract({
+        const { result } = await publicClient.simulateContract({
           address: MULTICALL3_ADDRESS,
           abi: MULTICALL3_ABI,
           functionName: "aggregate3",
@@ -225,7 +225,7 @@ export function registerMulticallTools(server: McpServer) {
           })
         }))
 
-        const result = await publicClient.readContract({
+        const { result } = await publicClient.simulateContract({
           address: MULTICALL3_ADDRESS,
           abi: MULTICALL3_ABI,
           functionName: "aggregate3",
@@ -305,7 +305,7 @@ export function registerMulticallTools(server: McpServer) {
           })
         }
 
-        const result = await publicClient.readContract({
+        const { result } = await publicClient.simulateContract({
           address: MULTICALL3_ADDRESS,
           abi: MULTICALL3_ABI,
           functionName: "aggregate3",
@@ -388,7 +388,7 @@ export function registerMulticallTools(server: McpServer) {
           })
         }))
 
-        const result = await publicClient.readContract({
+        const { result } = await publicClient.simulateContract({
           address: MULTICALL3_ADDRESS,
           abi: MULTICALL3_ABI,
           functionName: "aggregate3",
@@ -513,7 +513,7 @@ export function registerMulticallTools(server: McpServer) {
           })
         }))
 
-        const result = await publicClient.readContract({
+        const { result } = await publicClient.simulateContract({
           address: MULTICALL3_ADDRESS,
           abi: MULTICALL3_ABI,
           functionName: "aggregate3",

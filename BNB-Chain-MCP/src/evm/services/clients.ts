@@ -9,8 +9,11 @@ import {
   createWalletClient,
   http,
   type Address,
+  type Chain,
   type Hex,
+  type PrivateKeyAccount,
   type PublicClient,
+  type Transport,
   type WalletClient
 } from "viem"
 import { privateKeyToAccount } from "viem/accounts"
@@ -52,7 +55,7 @@ export function getPublicClient(network = "ethereum"): PublicClient {
 export function getWalletClient(
   privateKey: Hex,
   network = "ethereum"
-): WalletClient {
+): WalletClient<Transport, Chain, PrivateKeyAccount> {
   const chain = getChain(network)
   const rpcUrl = getRpcUrl(network)
   const account = privateKeyToAccount(privateKey)
