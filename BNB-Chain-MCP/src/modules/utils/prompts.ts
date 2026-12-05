@@ -5,16 +5,14 @@
  * @license MIT
  */
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js"
+import { z } from "zod"
 
 export function registerUtilityPrompts(server: McpServer) {
   server.prompt(
     "decode_calldata",
     "Help decode transaction calldata",
     {
-      calldata: {
-        description: "The transaction calldata to decode",
-        required: true
-      }
+      calldata: z.string().describe("The transaction calldata to decode")
     },
     ({ calldata }) => ({
       messages: [
@@ -43,14 +41,8 @@ Provide:
     "analyze_storage_layout",
     "Analyze contract storage layout",
     {
-      address: {
-        description: "Contract address to analyze",
-        required: true
-      },
-      network: {
-        description: "Network to use",
-        required: false
-      }
+      address: z.string().describe("Contract address to analyze"),
+      network: z.string().describe("Network to use").optional()
     },
     ({ address, network = "eth" }) => ({
       messages: [

@@ -1,12 +1,13 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js"
+import { z } from "zod"
 
 export function registerGasPrompts(server: McpServer) {
   server.prompt(
     "optimize_gas",
     "Analyze and provide gas optimization recommendations for transactions",
     {
-      network: { description: "Target network", required: true },
-      transactionType: { description: "Type of transaction (swap, transfer, etc.)", required: true }
+      network: z.string().describe("Target network"),
+      transactionType: z.string().describe("Type of transaction (swap, transfer, etc.)")
     },
     ({ network, transactionType }) => ({
       messages: [
@@ -52,8 +53,8 @@ Provide:
     "compare_chain_costs",
     "Compare transaction costs across different chains",
     {
-      transactionType: { description: "Type of transaction", required: true },
-      amount: { description: "Amount being transacted (for context)", required: false }
+      transactionType: z.string().describe("Type of transaction"),
+      amount: z.string().describe("Amount being transacted (for context)").optional()
     },
     ({ transactionType, amount }) => ({
       messages: [

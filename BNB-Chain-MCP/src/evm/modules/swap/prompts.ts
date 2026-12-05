@@ -5,16 +5,17 @@
  * @license MIT
  */
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js"
+import { z } from "zod"
 
 export function registerSwapPrompts(server: McpServer) {
   server.prompt(
     "analyze_swap",
     "Analyze a potential token swap and provide recommendations",
     {
-      tokenIn: { description: "Token to sell", required: true },
-      tokenOut: { description: "Token to buy", required: true },
-      amount: { description: "Amount to swap", required: true },
-      network: { description: "Network to swap on", required: false }
+      tokenIn: z.string().describe("Token to sell"),
+      tokenOut: z.string().describe("Token to buy"),
+      amount: z.string().describe("Amount to swap"),
+      network: z.string().describe("Network to swap on").optional()
     },
     async ({ tokenIn, tokenOut, amount, network }) => ({
       messages: [
@@ -44,9 +45,9 @@ Please:
     "optimize_swap_route",
     "Find the most optimal route for a large swap to minimize price impact",
     {
-      tokenIn: { description: "Token to sell", required: true },
-      tokenOut: { description: "Token to buy", required: true },
-      amount: { description: "Total amount to swap", required: true }
+      tokenIn: z.string().describe("Token to sell"),
+      tokenOut: z.string().describe("Token to buy"),
+      amount: z.string().describe("Total amount to swap")
     },
     async ({ tokenIn, tokenOut, amount }) => ({
       messages: [

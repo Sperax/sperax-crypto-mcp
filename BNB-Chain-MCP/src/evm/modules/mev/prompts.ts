@@ -5,16 +5,17 @@
  * @license MIT
  */
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js"
+import { z } from "zod"
 
 export function registerMEVPrompts(server: McpServer) {
   server.prompt(
     "protect_swap_from_mev",
     "Guide through executing a swap with MEV protection",
     {
-      tokenIn: { description: "Token to swap from", required: true },
-      tokenOut: { description: "Token to swap to", required: true },
-      amount: { description: "Amount to swap", required: true },
-      network: { description: "Network for the swap", required: true }
+      tokenIn: z.string().describe("Token to swap from"),
+      tokenOut: z.string().describe("Token to swap to"),
+      amount: z.string().describe("Amount to swap"),
+      network: z.string().describe("Network for the swap")
     },
     ({ tokenIn, tokenOut, amount, network }) => ({
       messages: [
@@ -69,8 +70,8 @@ Use send_private_transaction with:
     "analyze_mev_risk",
     "Analyze MEV risk for a planned transaction",
     {
-      transactionType: { description: "Type of transaction (swap, liquidation, arbitrage)", required: true },
-      value: { description: "Approximate value in ETH/USD", required: true }
+      transactionType: z.string().describe("Type of transaction (swap, liquidation, arbitrage)"),
+      value: z.string().describe("Approximate value in ETH/USD")
     },
     ({ transactionType, value }) => ({
       messages: [
@@ -134,7 +135,7 @@ ${transactionType === "swap" ? `
     "simulate_transaction_bundle",
     "Simulate a bundle of transactions before execution",
     {
-      bundleDescription: { description: "Description of what the bundle should accomplish", required: true }
+      bundleDescription: z.string().describe("Description of what the bundle should accomplish")
     },
     ({ bundleDescription }) => ({
       messages: [
@@ -196,8 +197,8 @@ If issues found:
     "mev_protection_setup",
     "Set up MEV protection for a wallet/dApp",
     {
-      network: { description: "Target network", required: true },
-      useCase: { description: "Primary use case (trading, liquidations, arbitrage)", required: true }
+      network: z.string().describe("Target network"),
+      useCase: z.string().describe("Primary use case (trading, liquidations, arbitrage)")
     },
     ({ network, useCase }) => ({
       messages: [

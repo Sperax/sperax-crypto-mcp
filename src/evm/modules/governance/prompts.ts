@@ -1,13 +1,14 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js"
+import { z } from "zod"
 
 export function registerGovernancePrompts(server: McpServer) {
   server.prompt(
     "analyze_proposal",
     "Analyze a governance proposal in detail",
     {
-      governorAddress: { description: "Governor contract address", required: true },
-      proposalId: { description: "Proposal ID", required: true },
-      network: { description: "Network", required: true }
+      governorAddress: z.string().describe("Governor contract address"),
+      proposalId: z.string().describe("Proposal ID"),
+      network: z.string().describe("Network")
     },
     ({ governorAddress, proposalId, network }) => ({
       messages: [
@@ -57,9 +58,9 @@ Provide:
     "governance_participation",
     "Help user participate in governance",
     {
-      walletAddress: { description: "User's wallet address", required: true },
-      governorAddress: { description: "Governor contract address", required: true },
-      network: { description: "Network", required: true }
+      walletAddress: z.string().describe("User's wallet address"),
+      governorAddress: z.string().describe("Governor contract address"),
+      network: z.string().describe("Network")
     },
     ({ walletAddress, governorAddress, network }) => ({
       messages: [

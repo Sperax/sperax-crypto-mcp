@@ -5,14 +5,15 @@
  * @license MIT
  */
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js"
+import { z } from "zod"
 
 export function registerDeploymentPrompts(server: McpServer) {
   server.prompt(
     "deploy_new_contract",
     "Guide through deploying a new smart contract",
     {
-      contractType: { description: "Type of contract (token, nft, custom)", required: true },
-      network: { description: "Target network for deployment", required: true }
+      contractType: z.string().describe("Type of contract (token, nft, custom)"),
+      network: z.string().describe("Target network for deployment")
     },
     ({ contractType, network }) => ({
       messages: [
@@ -75,8 +76,8 @@ Provide:
     "upgrade_proxy_contract",
     "Guide through upgrading a proxy contract to a new implementation",
     {
-      proxyAddress: { description: "Address of the proxy contract", required: true },
-      network: { description: "Network where proxy is deployed", required: true }
+      proxyAddress: z.string().describe("Address of the proxy contract"),
+      network: z.string().describe("Network where proxy is deployed")
     },
     ({ proxyAddress, network }) => ({
       messages: [
@@ -127,7 +128,7 @@ Use upgrade_proxy with:
     "deploy_cross_chain",
     "Deploy contract to multiple chains with same address using CREATE2",
     {
-      chains: { description: "Comma-separated list of networks", required: true }
+      chains: z.string().describe("Comma-separated list of networks")
     },
     ({ chains }) => ({
       messages: [
@@ -172,8 +173,8 @@ ${chains.split(",").map(c => `| ${c.trim()} | Pending | - |`).join("\n")}
     "verify_deployed_contract",
     "Guide through verifying contract source code on block explorer",
     {
-      contractAddress: { description: "Address of deployed contract", required: true },
-      network: { description: "Network where contract is deployed", required: true }
+      contractAddress: z.string().describe("Address of deployed contract"),
+      network: z.string().describe("Network where contract is deployed")
     },
     ({ contractAddress, network }) => ({
       messages: [

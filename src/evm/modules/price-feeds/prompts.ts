@@ -1,12 +1,13 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js"
+import { z } from "zod"
 
 export function registerPriceFeedsPrompts(server: McpServer) {
   server.prompt(
     "price_analysis",
     "Get comprehensive price analysis for assets",
     {
-      assets: { description: "Comma-separated list of assets (e.g., ETH, BTC, USDC)", required: true },
-      network: { description: "Network to check prices on", required: true }
+      assets: z.string().describe("Comma-separated list of assets (e.g., ETH, BTC, USDC)"),
+      network: z.string().describe("Network to check prices on")
     },
     ({ assets, network }) => ({
       messages: [
@@ -47,8 +48,8 @@ Provide:
     "monitor_price_feeds",
     "Set up monitoring recommendations for price feeds",
     {
-      protocol: { description: "Protocol that depends on these feeds", required: true },
-      assets: { description: "Assets to monitor", required: true }
+      protocol: z.string().describe("Protocol that depends on these feeds"),
+      assets: z.string().describe("Assets to monitor")
     },
     ({ protocol, assets }) => ({
       messages: [

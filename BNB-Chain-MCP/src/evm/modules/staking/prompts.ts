@@ -5,14 +5,15 @@
  * @license MIT
  */
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js"
+import { z } from "zod"
 
 export function registerStakingPrompts(server: McpServer) {
   server.prompt(
     "analyze_staking_opportunity",
     "Analyze a staking opportunity for risks and rewards",
     {
-      stakingContract: { description: "Staking contract address", required: true },
-      network: { description: "Network", required: true }
+      stakingContract: z.string().describe("Staking contract address"),
+      network: z.string().describe("Network")
     },
     ({ stakingContract, network }) => ({
       messages: [
@@ -61,8 +62,8 @@ Provide:
     "optimize_staking_strategy",
     "Help optimize staking positions across protocols",
     {
-      walletAddress: { description: "Wallet address", required: true },
-      network: { description: "Network", required: true }
+      walletAddress: z.string().describe("Wallet address"),
+      network: z.string().describe("Network")
     },
     ({ walletAddress, network }) => ({
       messages: [

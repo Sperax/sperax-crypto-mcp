@@ -5,13 +5,14 @@
  * @license MIT
  */
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js"
+import { z } from "zod"
 
 export function registerSocialPrompts(server: McpServer) {
   server.prompt(
     "analyze_social_sentiment",
     "Comprehensive social sentiment analysis for a cryptocurrency",
     {
-      symbol: { description: "Coin symbol (e.g., 'BTC', 'ETH')", required: true }
+      symbol: z.string().describe("Coin symbol (e.g., 'BTC', 'ETH')")
     },
     ({ symbol }) => ({
       messages: [
@@ -52,7 +53,7 @@ Provide analysis covering:
     "track_crypto_influencers",
     "Track and analyze crypto influencers",
     {
-      topic: { description: "Topic or coin to track (e.g., 'defi', 'BTC')", required: false }
+      topic: z.string().describe("Topic or coin to track (e.g., 'defi', 'BTC')").optional()
     },
     ({ topic = "crypto" }) => ({
       messages: [
@@ -135,8 +136,8 @@ Provide:
     "social_vs_price",
     "Compare social metrics with price action",
     {
-      symbol: { description: "Coin symbol", required: true },
-      timeframe: { description: "Analysis timeframe (7d, 30d, 90d)", required: false }
+      symbol: z.string().describe("Coin symbol"),
+      timeframe: z.string().describe("Analysis timeframe (7d, 30d, 90d)").optional()
     },
     ({ symbol, timeframe = "30d" }) => ({
       messages: [

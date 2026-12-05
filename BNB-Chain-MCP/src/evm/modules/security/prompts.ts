@@ -5,14 +5,15 @@
  * @license MIT
  */
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js"
+import { z } from "zod"
 
 export function registerSecurityPrompts(server: McpServer) {
   server.prompt(
     "security_audit",
     "Perform a comprehensive security audit on a token or contract",
     {
-      contractAddress: { description: "Contract address to audit", required: true },
-      network: { description: "Network", required: true }
+      contractAddress: z.string().describe("Contract address to audit"),
+      network: z.string().describe("Network")
     },
     ({ contractAddress, network }) => ({
       messages: [
@@ -72,8 +73,8 @@ Provide:
     "wallet_security_review",
     "Review wallet security including approvals and interaction history",
     {
-      walletAddress: { description: "Wallet address to review", required: true },
-      network: { description: "Network", required: true }
+      walletAddress: z.string().describe("Wallet address to review"),
+      network: z.string().describe("Network")
     },
     ({ walletAddress, network }) => ({
       messages: [

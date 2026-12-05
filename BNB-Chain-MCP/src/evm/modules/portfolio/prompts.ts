@@ -5,13 +5,14 @@
  * @license MIT
  */
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js"
+import { z } from "zod"
 
 export function registerPortfolioPrompts(server: McpServer) {
   server.prompt(
     "full_portfolio_analysis",
     "Comprehensive portfolio analysis across chains",
     {
-      address: { description: "Wallet address to analyze", required: true }
+      address: z.string().describe("Wallet address to analyze")
     },
     ({ address }) => ({
       messages: [
@@ -56,8 +57,8 @@ Provide:
     "portfolio_rebalance",
     "Get rebalancing recommendations for a portfolio",
     {
-      address: { description: "Wallet address", required: true },
-      targetAllocation: { description: "Target allocation (e.g., '50% ETH, 30% stables, 20% others')", required: true }
+      address: z.string().describe("Wallet address"),
+      targetAllocation: z.string().describe("Target allocation (e.g., '50% ETH, 30% stables, 20% others')")
     },
     ({ address, targetAllocation }) => ({
       messages: [

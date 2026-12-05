@@ -5,13 +5,14 @@
  * @license MIT
  */
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js"
+import { z } from "zod"
 
 export function registerDefiPrompts(server: McpServer) {
   server.prompt(
     "analyze_defi_protocol",
     "Comprehensive analysis of a DeFi protocol",
     {
-      protocol: { description: "Protocol name (e.g., 'aave', 'uniswap')", required: true }
+      protocol: z.string().describe("Protocol name (e.g., 'aave', 'uniswap')")
     },
     ({ protocol }) => ({
       messages: [
@@ -51,8 +52,8 @@ Provide analysis covering:
     "compare_defi_protocols",
     "Compare multiple DeFi protocols",
     {
-      protocols: { description: "Comma-separated protocol names", required: true },
-      metric: { description: "Primary comparison metric (tvl, fees, yields)", required: false }
+      protocols: z.string().describe("Comma-separated protocol names"),
+      metric: z.string().describe("Primary comparison metric (tvl, fees, yields)").optional()
     },
     ({ protocols, metric = "tvl" }) => ({
       messages: [
@@ -87,8 +88,8 @@ Analysis points:
     "find_best_yields",
     "Find the best yield opportunities in DeFi",
     {
-      minTvl: { description: "Minimum TVL in USD (default: 1000000)", required: false },
-      chain: { description: "Specific chain to filter (optional)", required: false }
+      minTvl: z.string().describe("Minimum TVL in USD (default: 1000000)").optional(),
+      chain: z.string().describe("Specific chain to filter (optional)").optional()
     },
     ({ minTvl = "1000000", chain }) => ({
       messages: [
@@ -124,7 +125,7 @@ Consider:
     "chain_defi_overview",
     "Overview of DeFi ecosystem on a specific chain",
     {
-      chain: { description: "Chain name (e.g., 'ethereum', 'arbitrum')", required: true }
+      chain: z.string().describe("Chain name (e.g., 'ethereum', 'arbitrum')")
     },
     ({ chain }) => ({
       messages: [
