@@ -62,7 +62,7 @@
     "@binance/portfolio-margin": "^2.0.0",
     "@binance/rebate": "^2.0.0",
     "@binance/simple-earn": "^1.0.0",
-    "@binance/spot": "^1.0.0",
+    "@binance/spot": "^35.0.1",
     "@binance/staking": "^2.0.0",
     "@binance/wallet": "^2.0.1",
     "@binance/vip-loan": "^2.0.0",
