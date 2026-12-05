@@ -339,7 +339,7 @@ export const pluginsTools = [
         
         // Direct API call to CoinGecko (free, no API key)
         const response = await fetch(
-          `https://api.coingecko.com/api/v3/simple/price?ids=${coinId}&vs_currencies=${currency}&include_market_cap=true&include_24hr_vol=true&include_24hr_change=true`,
+          `https://api.coingecko.com/api/v3/simple/price?ids=${encodeURIComponent(coinId)}&vs_currencies=${encodeURIComponent(currency)}&include_market_cap=true&include_24hr_vol=true&include_24hr_change=true`,
           {
             headers: {
               'Accept': 'application/json',
