@@ -1,12 +1,10 @@
+#!/usr/bin/env node
 /**
  * @author Nich
  * @website x.com/nichxbt
  * @github github.com/Sperax
  * @license MIT
  */
-#!/usr/bin/env node
-import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp"
-
 import { startSSEServer } from "./server/sse"
 import { startStdioServer } from "./server/stdio"
 import logger from "./utils/logger"
@@ -15,7 +13,7 @@ const args = process.argv.slice(2)
 const sseMode = args.includes("--sse") || args.includes("-s")
 
 async function main() {
-  let server: McpServer | undefined
+  let server: { close(): Promise<void> | void } | undefined
   if (sseMode) {
     server = await startSSEServer()
   } else {

@@ -1,12 +1,10 @@
+#!/usr/bin/env node
 /**
  * @author Nich
  * @website x.com/nichxbt
  * @github github.com/Sperax
  * @license MIT
  */
-#!/usr/bin/env node
-import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp"
-
 import { startHTTPServer } from "./server/http"
 import { startSSEServer } from "./server/sse"
 import { startStdioServer } from "./server/stdio"
@@ -53,7 +51,7 @@ async function main() {
     process.exit(0)
   }
 
-  let server: McpServer | { sessions: Map<string, unknown> } | undefined
+  let server: { close(): Promise<void> | void } | undefined
 
   if (httpMode) {
     logger.info("Starting in HTTP mode (ChatGPT Developer Mode)")
@@ -72,9 +70,7 @@ async function main() {
   }
 
   const handleShutdown = async () => {
-    if ("close" in server && typeof server.close === "function") {
-      await server.close()
-    }
+    await server.close()
     process.exit(0)
   }
 

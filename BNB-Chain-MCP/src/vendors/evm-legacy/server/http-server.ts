@@ -7,17 +7,26 @@
 import { randomUUID } from "node:crypto";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import startServer from "./server.js";
+import { createGuardMiddleware, resolveHttpSecurity } from "./security.js";
 import express, { Request, Response } from "express";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 
 // Environment variables
 const PORT = parseInt(process.env.MCP_PORT || "3001", 10);
-const HOST = process.env.MCP_HOST || "0.0.0.0";
+// Loopback by default, with Origin/Host checks and optional bearer auth (see ./security).
+// MCP_HOST is kept as an alias for MCP_HTTP_HOST.
+const security = resolveHttpSecurity({
+  ...process.env,
+  MCP_HTTP_HOST: process.env.MCP_HTTP_HOST || process.env.MCP_HOST
+});
+const HOST = security.host;
 
 console.error(`Configured to listen on ${HOST}:${PORT}`);
 
 // Setup Express
 const app = express();
+app.disable("x-powered-by");
+app.use(createGuardMiddleware(security));
 app.use(express.json({ limit: '10mb' })); // Prevent DoS attacks with huge payloads
 
 // Track active transports by session ID with cleanup

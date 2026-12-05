@@ -1,12 +1,10 @@
+#!/usr/bin/env node
 /**
  * @author Nich
  * @website x.com/nichxbt
  * @github github.com/Sperax
  * @license MIT
  */
-#!/usr/bin/env node
-import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js"
-
 import { startSSEServer } from "./server/sse.js"
 import { startStdioServer } from "./server/stdio.js"
 import Logger from "./utils/logger.js"
@@ -48,7 +46,7 @@ async function main() {
     process.exit(0)
   }
 
-  let server: McpServer | undefined
+  let server: { close(): Promise<void> | void } | undefined
 
   if (sseMode) {
     Logger.info("Starting in SSE mode")
@@ -64,9 +62,7 @@ async function main() {
   }
 
   const handleShutdown = async () => {
-    if ("close" in server && typeof server.close === "function") {
-      await server.close()
-    }
+    await server.close()
     process.exit(0)
   }
 

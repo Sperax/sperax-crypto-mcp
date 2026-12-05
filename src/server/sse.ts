@@ -1,41 +1,51 @@
 import "dotenv/config"
 
+import type { Server } from "node:http"
+
 import { SSEServerTransport } from "@modelcontextprotocol/sdk/server/sse.js"
-import cors from "cors"
 import express from "express"
 import type { Request, Response } from "express"
 
 import Logger from "@/utils/logger"
 import { startServer } from "./base"
+import { createGuardMiddleware, resolveHttpSecurity } from "./security"
 
 export const startSSEServer = async () => {
   try {
+    const security = resolveHttpSecurity()
     const app = express()
-    const server = startServer()
-    app.use(cors())
+    app.disable("x-powered-by")
+    app.use(createGuardMiddleware(security))
 
     // Log the current log level on startup
     Logger.info(`Starting sse server with log level: ${Logger.getLevel()}`)
 
     // to support multiple simultaneous connections we have a lookup object from
     // sessionId to transport
-    const transports: { [sessionId: string]: SSEServerTransport } = {}
+    // McpServer can only be attached to one transport, so each connection gets its own.
+    const sessions = new Map<
+      string,
+      { transport: SSEServerTransport; server: ReturnType<typeof startServer> }
+    >()
 
     app.get("/sse", async (_: Request, res: Response) => {
       const transport = new SSEServerTransport("/messages", res)
-      transports[transport.sessionId] = transport
+      const server = startServer()
+      sessions.set(transport.sessionId, { transport, server })
       Logger.info("New SSE connection established", {
         sessionId: transport.sessionId
       })
 
       res.on("close", () => {
         Logger.info("SSE connection closed", { sessionId: transport.sessionId })
-        delete transports[transport.sessionId]
+        sessions.delete(transport.sessionId)
+        void server.close().catch(() => undefined)
       })
 
       try {
         await server.connect(transport)
       } catch (error) {
+        sessions.delete(transport.sessionId)
         Logger.error("Error connecting transport", {
           sessionId: transport.sessionId,
           error
@@ -44,13 +54,13 @@ export const startSSEServer = async () => {
     })
 
     app.post("/messages", async (req: Request, res: Response) => {
-      const sessionId = req.query.sessionId as string
-      const transport = transports[sessionId]
+      const sessionId = String(req.query.sessionId ?? "")
+      const session = sessions.get(sessionId)
 
-      if (transport) {
-        Logger.debug("Handling message", { sessionId, body: req.body })
+      if (session) {
+        Logger.debug("Handling message", { sessionId })
         try {
-          await transport.handlePostMessage(req, res, req.body)
+          await session.transport.handlePostMessage(req, res, req.body)
         } catch (error) {
           Logger.error("Error handling message", { sessionId, error })
           res.status(500).send("Internal server error")
@@ -61,13 +71,24 @@ export const startSSEServer = async () => {
       }
     })
 
-    const PORT = process.env.PORT || 3001
-    app.listen(PORT, () => {
-      Logger.info(
-        `SperaxOS SSE Server is running on http://localhost:${PORT}`
-      )
+    const PORT = Number(process.env.PORT) || 3001
+    const httpServer = await new Promise<Server>((resolve, reject) => {
+      const listening = app.listen(PORT, security.host, () => resolve(listening))
+      listening.once("error", reject)
     })
-    return server
+    Logger.info(
+      `SperaxOS SSE Server is running on http://${security.host}:${PORT}`
+    )
+    return {
+      close: async () => {
+        await Promise.all(
+          [...sessions.values()].map(({ server }) =>
+            server.close().catch(() => undefined)
+          )
+        )
+        await new Promise<void>((resolve) => httpServer.close(() => resolve()))
+      }
+    }
   } catch (error) {
     Logger.error("Error starting SperaxOS SSE Server:", error)
   }

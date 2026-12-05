@@ -14,7 +14,10 @@ export const startStdioServer = async () => {
     Logger.error("SperaxOS Server running on stdio mode")
 
     transport.onmessage = (message) => {
-      Logger.error("Received message:", message)
+      // Never log the payload: tool arguments can carry private keys.
+      Logger.debug("Received message", {
+        method: "method" in message ? message.method : "response"
+      })
     }
     transport.onclose = () => {
       Logger.error("Stdio server closed")

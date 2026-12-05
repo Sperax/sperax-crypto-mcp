@@ -6,14 +6,16 @@
  */
 import "dotenv/config"
 
+import type { Server } from "node:http"
+
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js"
 import { isInitializeRequest } from "@modelcontextprotocol/sdk/types.js"
-import cors from "cors"
 import express from "express"
 import type { Request, Response } from "express"
 
 import Logger from "@/utils/logger"
 import { startServer } from "./base"
+import { createGuardMiddleware, resolveHttpSecurity } from "./security"
 
 /**
  * HTTP-based MCP Server for ChatGPT Developer Mode
@@ -21,12 +23,12 @@ import { startServer } from "./base"
  * Supports:
  * - Streamable HTTP transport (recommended for ChatGPT)
  * - Session management for stateful connections
- * - CORS for cross-origin requests
+ * - Loopback bind, Origin/Host checks and optional bearer auth (see ./security)
  * - Health check endpoint
  * 
  * ChatGPT Developer Mode requires:
  * - SSE or Streamable HTTP protocol
- * - No authentication (or OAuth)
+ * - Set MCP_AUTH_TOKEN and MCP_ALLOWED_ORIGINS to expose it beyond localhost
  * - readOnlyHint annotations on tools
  */
 export const startHTTPServer = async () => {
@@ -34,13 +36,10 @@ export const startHTTPServer = async () => {
     const app = express()
     
     // Middleware
-    app.use(cors({
-      origin: "*",
-      methods: ["GET", "POST", "DELETE", "OPTIONS"],
-      allowedHeaders: ["Content-Type", "mcp-session-id", "last-event-id"],
-      exposedHeaders: ["mcp-session-id"]
-    }))
-    app.use(express.json())
+    const security = resolveHttpSecurity()
+    app.disable("x-powered-by")
+    app.use(createGuardMiddleware(security))
+    app.use(express.json({ limit: "1mb" }))
 
     // Log startup
     Logger.info(`Starting HTTP server with log level: ${Logger.getLevel()}`)
@@ -195,14 +194,24 @@ export const startHTTPServer = async () => {
       res.redirect(307, "/mcp")
     })
 
-    const PORT = process.env.PORT || 3001
-    app.listen(PORT, () => {
-      Logger.info(`Universal Crypto MCP HTTP Server running on http://localhost:${PORT}`)
-      Logger.info(`ChatGPT Developer Mode URL: http://localhost:${PORT}/mcp`)
-      Logger.info(`Health check: http://localhost:${PORT}/health`)
+    const PORT = Number(process.env.PORT) || 3001
+    const httpServer = await new Promise<Server>((resolve, reject) => {
+      const listening = app.listen(PORT, security.host, () => resolve(listening))
+      listening.once("error", reject)
     })
+    Logger.info(`Universal Crypto MCP HTTP Server running on http://${security.host}:${PORT}`)
+    Logger.info(`MCP endpoint: http://${security.host}:${PORT}/mcp`)
+    Logger.info(`Health check: http://${security.host}:${PORT}/health`)
 
-    return { sessions }
+    return {
+      sessions,
+      close: async () => {
+        await Promise.all(
+          [...sessions.values()].map(({ server }) => server.close().catch(() => undefined))
+        )
+        await new Promise<void>((resolve) => httpServer.close(() => resolve()))
+      }
+    }
   } catch (error) {
     Logger.error("Error starting HTTP Server:", error)
     throw error
