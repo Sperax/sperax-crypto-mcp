@@ -5,7 +5,7 @@ aiohttp>=3.8.0
 pydantic>=2.0.0
 
 # For MCP communication
-httpx>=0.24.0
+httpx>=0.29.0
 
 # Utility libraries
 python-dotenv>=1.0.0
