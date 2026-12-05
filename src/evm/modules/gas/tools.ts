@@ -186,8 +186,8 @@ export function registerGasTools(server: McpServer) {
 
   // Estimate gas for transaction
   server.tool(
-    "estimate_gas",
-    "Estimate gas for a specific transaction",
+    "estimate_gas_cost",
+    "Estimate gas, gas price and total cost (wei, gwei, native token) for a transaction from a given sender. Value is in wei. For a plain gas-units estimate use estimate_gas",
     {
       network: defaultNetworkParam,
       from: z.string().describe("Sender address"),
