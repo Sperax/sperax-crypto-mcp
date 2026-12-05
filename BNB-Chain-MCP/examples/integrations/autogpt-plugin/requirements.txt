@@ -8,7 +8,7 @@ pydantic>=2.0.0
 httpx>=0.24.0
 
 # Utility libraries
-python-dotenv>=1.0.0
+python-dotenv>=1.2.4
 
 # AutoGPT compatibility
 # Note: AutoGPT plugins are loaded by AutoGPT itself
