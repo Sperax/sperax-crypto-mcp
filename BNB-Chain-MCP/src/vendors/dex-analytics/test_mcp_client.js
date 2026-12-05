@@ -1,10 +1,10 @@
+#!/usr/bin/env node
 /**
  * @author Nich
  * @website x.com/nichxbt
  * @github github.com/Sperax
  * @license MIT
  */
-#!/usr/bin/env node
 
 import { spawn } from 'child_process';
 import path from 'path';
