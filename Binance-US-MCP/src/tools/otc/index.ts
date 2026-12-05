@@ -175,11 +175,11 @@ Response includes:
 - ratio/inverseRatio: Exchange rates
 - createTime: Order creation timestamp`,
         {
-            orderId: z.string().describe("OTC order ID to query (e.g., '10002349')")
+            orderId: z.string().regex(/^[A-Za-z0-9_-]{1,64}$/, "orderId may only contain letters, digits, '-' and '_'").describe("OTC order ID to query (e.g., '10002349')")
         },
         async (params) => {
             try {
-                const response = await makeSignedRequest("GET", `/sapi/v1/otc/orders/${params.orderId}`);
+                const response = await makeSignedRequest("GET", `/sapi/v1/otc/orders/${encodeURIComponent(params.orderId)}`);
 
                 return {
                     content: [{
