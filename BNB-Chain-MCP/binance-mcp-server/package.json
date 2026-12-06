@@ -50,7 +50,7 @@
     "@binance/convert": "^6.0.11",
     "@binance/copy-trading": "^1.0.1",
     "@binance/crypto-loan": "^2.0.0",
-    "@binance/dual-investment": "^2.0.0",
+    "@binance/dual-investment": "^6.0.6",
     "@binance/fiat": "^2.0.0",
     "@binance/futures": "^2.0.0",
     "@binance/gift-card": "^2.0.0",
