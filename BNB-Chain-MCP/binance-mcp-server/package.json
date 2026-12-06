@@ -60,7 +60,7 @@
     "@binance/options": "^2.0.0",
     "@binance/pay": "^2.0.0",
     "@binance/portfolio-margin": "^2.0.0",
-    "@binance/rebate": "^2.0.0",
+    "@binance/rebate": "^4.0.11",
     "@binance/simple-earn": "^1.0.0",
     "@binance/spot": "^1.0.0",
     "@binance/staking": "^2.0.0",
