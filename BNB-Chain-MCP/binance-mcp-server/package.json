@@ -47,7 +47,7 @@
     "@binance/algo": "^1.0.0",
     "@binance/auto-invest": "^2.0.0",
     "@binance/c2c": "^1.0.1",
-    "@binance/convert": "^1.0.1",
+    "@binance/convert": "^6.0.11",
     "@binance/copy-trading": "^1.0.1",
     "@binance/crypto-loan": "^2.0.0",
     "@binance/dual-investment": "^2.0.0",
