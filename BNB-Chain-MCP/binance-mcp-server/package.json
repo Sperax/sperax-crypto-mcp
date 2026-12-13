@@ -68,7 +68,7 @@
     "@binance/vip-loan": "^2.0.0",
     "@modelcontextprotocol/sdk": "^1.11.0",
     "cors": "^2.8.5",
-    "dotenv": "^16.5.0",
+    "dotenv": "^18.0.10",
     "express": "^4.18.2",
     "zod": "^3.22.4"
   },
