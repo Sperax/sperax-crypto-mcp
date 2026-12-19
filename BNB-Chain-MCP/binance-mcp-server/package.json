@@ -46,7 +46,7 @@
   "dependencies": {
     "@binance/algo": "^1.0.0",
     "@binance/auto-invest": "^2.0.0",
-    "@binance/c2c": "^1.0.1",
+    "@binance/c2c": "^6.0.13",
     "@binance/convert": "^6.0.11",
     "@binance/copy-trading": "^4.0.13",
     "@binance/crypto-loan": "^2.0.0",
