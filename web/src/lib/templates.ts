@@ -303,6 +303,7 @@ export const TEMPLATES: Template[] = [
 
 export function getTemplatesByCategory(templates: Template[]): Record<string, Template[]> {
   return templates.reduce((acc, template) => {
+    if (!acc[template.category]) {
       acc[template.category] = [];
     }
     acc[template.category].push(template);
