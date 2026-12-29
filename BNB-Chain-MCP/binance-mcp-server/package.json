@@ -64,7 +64,7 @@
     "@binance/simple-earn": "^1.0.0",
     "@binance/spot": "^35.0.1",
     "@binance/staking": "^9.0.11",
-    "@binance/wallet": "^2.0.1",
+    "@binance/wallet": "^22.2.12",
     "@binance/vip-loan": "^2.0.0",
     "@modelcontextprotocol/sdk": "^1.11.0",
     "cors": "^2.8.5",
