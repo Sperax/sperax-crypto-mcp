@@ -73,8 +73,10 @@ export const startSSEServer = async () => {
 
     const PORT = Number(process.env.PORT) || 3001
     const httpServer = await new Promise<Server>((resolve, reject) => {
-      const listening = app.listen(PORT, security.host, () => resolve(listening))
-      listening.once("error", reject)
+      // Express 5 also calls this back with the error when listening fails.
+      const listening = app.listen(PORT, security.host, (error?: Error) =>
+        error ? reject(error) : resolve(listening)
+      )
     })
     Logger.info(
       `SperaxOS SSE Server is running on http://${security.host}:${PORT}`
