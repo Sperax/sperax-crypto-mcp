@@ -51,7 +51,7 @@
     "@binance/copy-trading": "^4.0.13",
     "@binance/crypto-loan": "^2.0.0",
     "@binance/dual-investment": "^6.0.6",
-    "@binance/fiat": "^2.0.0",
+    "@binance/fiat": "^8.0.13",
     "@binance/futures": "^2.0.0",
     "@binance/gift-card": "^2.0.0",
     "@binance/margin": "^2.0.0",
