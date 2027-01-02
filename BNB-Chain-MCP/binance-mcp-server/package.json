@@ -44,7 +44,7 @@
     "web3"
   ],
   "dependencies": {
-    "@binance/algo": "^1.0.0",
+    "@binance/algo": "^4.2.8",
     "@binance/auto-invest": "^2.0.0",
     "@binance/c2c": "^6.0.13",
     "@binance/convert": "^6.0.11",
